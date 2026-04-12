@@ -335,14 +335,20 @@
             letter-spacing:.3px;
             border:1px solid rgba(106,56,194,.18);
         }
+        .also-section{
+            grid-column:1/-1;
+            text-align:center;
+            padding:10px 0 4px;
+            border-top:1px solid rgba(106,56,194,.08);
+            margin-top:4px;
+        }
         .also-badge{
             display:inline-block;
             background:rgba(106,56,194,.08);
-            color:#7c3aed;font-size:8px;font-weight:700;
-            padding:3px 8px;border-radius:20px;
-            letter-spacing:.4px;text-transform:uppercase;
+            color:#7c3aed;font-size:9px;font-weight:700;
+            padding:4px 14px;border-radius:20px;
+            letter-spacing:.5px;text-transform:uppercase;
             border:1px solid rgba(106,56,194,.15);
-            margin-bottom:5px;
         }
         .ref-subtitle{
             font-size:11px;color:#8a7ab5;text-align:center;
@@ -660,7 +666,7 @@ const allPerfumes = {
     ],
     amaderado: [
         { name: "Terre d'Hermès", brand: "Hermès", notas: "Naranja Amarga, Cedro, Silex", img: "https://fimgs.net/mdimg/perfume/375x500.1577.jpg" },
-        { name: "Santal 33", brand: "Le Labo", notas: "Sándalo, Cedro, Cuero, Cardamomo", img: "https://fimgs.net/mdimg/perfume/375x500.16819.jpg" },
+        { name: "Santal 33", brand: "Le Labo", notas: "Sándalo, Cedro, Cuero, Cardamomo", img: "https://fimgs.net/mdimg/perfume/375x500.12201.jpg" },
         { name: "Gypsy Water", brand: "Byredo", notas: "Abedul, Pino, Sándalo, Vainilla", img: "https://fimgs.net/mdimg/perfume/375x500.5765.jpg" },
         { name: "Coco Mademoiselle", brand: "Chanel", notas: "Naranja, Rosa, Pachulí, Vetiver", img: "https://fimgs.net/mdimg/perfume/375x500.611.jpg" }
     ],
@@ -858,12 +864,14 @@ function showResult(){
         +'</div></div>'
         +'</div>';
 
+    // Encabezado único para las 4 tarjetas
+    html += '<div class="also-section"><span class="also-badge">✦ También te pueden encantar</span></div>';
+
     picked.forEach(function(x){
         var chips = x.notas.split(',').map(function(n){
             return '<span class="note-chip">'+n.trim()+'</span>';
         }).join('');
         html += '<div class="perfume-card">'
-            +'<span class="also-badge">✦ También te puede encantar</span>'
             +'<img src="'+x.img+'" alt="'+x.name+'" onerror="this.style.background=\'rgba(106,56,194,.1)\';this.style.height=\'70px\'">'
             +'<h3>'+x.name+'</h3>'
             +'<p style="font-size:10px;color:#8a7ab5;margin:1px 0 3px;font-weight:500">'+x.brand+'</p>'
